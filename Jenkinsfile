@@ -24,8 +24,8 @@ pipeline {
             steps {
                 withSonarQubeEnv('sonarqube') {
                     sh '''
-                    mvn sonar:sonar \
-                    -Dsonar.projectKey=ecommerce-project
+                    mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+-Dsonar.projectKey=ecommerce-project
                     '''
                 }
             }
