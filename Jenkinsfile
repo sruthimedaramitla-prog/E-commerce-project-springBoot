@@ -6,9 +6,7 @@ pipeline {
         maven 'maven-3.9'
     }
 
-
     stages {
-
 
         stage('Git Checkout') {
             steps {
@@ -19,6 +17,17 @@ pipeline {
         stage('Maven Build') {
             steps {
                 sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    sh '''
+                    mvn sonar:sonar \
+                    -Dsonar.projectKey=ecommerce-project
+                    '''
+                }
             }
         }
     }
