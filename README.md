@@ -103,8 +103,7 @@ cd E-commerce-project-springBoot
 Update `src/main/resources/application.properties`:
 
 ```properties
-db.driver=com.mysql.cj.jdbc.Driver
-db.url=jdbc:mysql://localhost:3306/ecommjava?createDatabaseIfNotExist=true
+ 
 db.username=your_db_user
 db.password=your_db_password
 
