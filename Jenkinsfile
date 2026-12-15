@@ -9,6 +9,7 @@ pipeline {
     environment {
         IMAGE_NAME = "ecommerce-app"
         IMAGE_TAG = "${BUILD_NUMBER}"
+        DOCKER_REPO = "sruthimedatamitla@gmail.com/ecommerce-app"
     }
 
     stages {
@@ -41,11 +42,43 @@ pipeline {
                 sh '''
                 docker build \
                 -t ${IMAGE_NAME}:${IMAGE_TAG} \
-                -t ${IMAGE_NAME}:latest \
-                .
+                -t ${IMAGE_NAME}:latest .
                 '''
             }
         }
 
+        stage('Docker Tag') {
+            steps {
+                sh '''
+                docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${DOCKER_REPO}:${IMAGE_TAG}
+                docker tag ${IMAGE_NAME}:latest ${DOCKER_REPO}:latest
+                '''
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    )
+                ]) {
+
+                    sh '''
+                    echo $DOCKER_PASS | docker login \
+                    -u $DOCKER_USER \
+                    --password-stdin
+
+                    docker push ${DOCKER_REPO}:${IMAGE_TAG}
+
+                    docker push ${DOCKER_REPO}:latest
+                    '''
+                }
+            }
+        }
     }
 }
+
