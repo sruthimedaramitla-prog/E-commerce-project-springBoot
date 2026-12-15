@@ -9,7 +9,7 @@ pipeline {
     environment {
         IMAGE_NAME = "ecommerce-app"
         IMAGE_TAG = "${BUILD_NUMBER}"
-        DOCKER_REPO = "sruthimedatamitla@gmail.com/ecommerce-app"
+        DOCKER_REPO = "skuppil/ecommerce-app"
     }
 
     stages {
