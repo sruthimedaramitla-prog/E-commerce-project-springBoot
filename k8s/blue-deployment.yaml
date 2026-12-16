@@ -9,12 +9,12 @@ spec:
 
   selector:
     matchLabels:
-      app: ecommerce-app
+      app: ecommerce-blue
 
   template:
     metadata:
       labels:
-        app: ecommerce-app
+        app: ecommerce-blue
 
     spec:
       containers:
