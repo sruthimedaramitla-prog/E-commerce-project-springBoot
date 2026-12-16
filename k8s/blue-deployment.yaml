@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 
 metadata:
-  name: ecommerce-app
+  name: ecommerce-blue 
 
 spec:
   replicas: 2
